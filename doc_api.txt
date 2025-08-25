@@ -1,0 +1,174 @@
+Sure! Here's a **clean, professional REST API documentation** in **English** for your **EcommerceProject-V1**.
+
+---
+
+# 📘 EcommerceProject-V1 – REST API Documentation
+
+## 🛒 Base URL
+
+```
+http://127.0.0.1:8000/api/
+```
+
+---
+
+## 📂 Endpoints
+
+### 1️⃣ Catalog – Products
+
+#### 🔹 List All Products
+
+* **URL** : `/products/`
+* **Method** : `GET`
+* **Description** : Retrieve all products with pagination.
+
+**Response (200 OK)**:
+
+```json
+{
+  "count": 120,
+  "next": "http://localhost:8000/api/products/?page=2",
+  "previous": null,
+  "results": [
+    {
+      "id": 1,
+      "name": "Laptop Dell XPS",
+      "slug": "laptop-dell-xps",
+      "price": 1200.00,
+      "stock": 15,
+      "category": "Laptops",
+      "rating": 4.5
+    }
+  ]
+}
+```
+
+---
+
+#### 🔹 Product Detail
+
+* **URL** : `/products/<slug:slug>/`
+* **Method** : `GET`
+* **Description** : Retrieve a single product using its slug.
+
+**Response (200 OK)**:
+
+```json
+{
+  "id": 1,
+  "name": "Laptop Dell XPS",
+  "slug": "laptop-dell-xps",
+  "description": "High performance laptop for professionals.",
+  "price": 1200.00,
+  "stock": 15,
+  "category": {
+    "id": 3,
+    "name": "Laptops",
+    "slug": "laptops"
+  },
+  "images": [
+    "http://localhost:8000/media/products/dellxps.jpg"
+  ],
+  "rating": 4.5,
+  "reviews_count": 12
+}
+```
+
+---
+
+#### 🔹 Search Products
+
+* **URL** : `/products/search`
+* **Method** : `GET`
+* **Query Parameters** :
+
+  * `name` (string, optional) → Search by product name.
+  * `categories` (string, optional) → Filter by category.
+
+**Example Request**:
+
+```
+/products/search?name=laptop&categories=laptops
+```
+
+**Response (200 OK)**:
+
+```json
+[
+  {
+    "id": 1,
+    "name": "Laptop Dell XPS",
+    "slug": "laptop-dell-xps",
+    "price": 1200.00
+  }
+]
+```
+
+---
+
+### 2️⃣ Catalog – Categories
+
+#### 🔹 List All Categories
+
+* **URL** : `/categories/`
+* **Method** : `GET`
+* **Description** : Retrieve all product categories.
+
+**Response (200 OK)**:
+
+```json
+[
+  {
+    "id": 1,
+    "name": "Electronics",
+    "slug": "electronics"
+  },
+  {
+    "id": 2,
+    "name": "Laptops",
+    "slug": "laptops"
+  }
+]
+```
+
+---
+
+#### 🔹 Category Detail
+
+* **URL** : `/categories/<slug:slug>/`
+* **Method** : `GET`
+* **Description** : Retrieve details of a single category.
+
+**Response (200 OK)**:
+
+```json
+{
+  "id": 2,
+  "name": "Laptops",
+  "slug": "laptops",
+  "products_count": 56
+}
+```
+
+---
+
+## 📑 Status Codes
+
+* `200 OK` → Successful request.
+* `400 Bad Request` → Invalid query parameters.
+* `401 Unauthorized` → User not authenticated (if endpoint protected).
+* `403 Forbidden` → User does not have permission.
+* `404 Not Found` → Resource not found.
+
+---
+
+## ✅ Notes
+
+* All endpoints follow **RESTful API standards**.
+* Responses are returned in **JSON format**.
+* Future enhancements may include:
+
+  * **Pagination parameters** → `?page=1&page_size=20`.
+  * **Ordering** → `?ordering=price` or `?ordering=-rating`.
+  * **Filtering by price** → `?min_price=100&max_price=500`.
+
